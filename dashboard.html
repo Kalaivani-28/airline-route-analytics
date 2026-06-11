@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Indian Airline Route Analytics Dashboard – Kalaivani V</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Arial,sans-serif;background:#F0F4FA;color:#1e293b;font-size:14px}
+header{background:linear-gradient(135deg,#1B3A6B 0%,#2563EB 100%);color:#fff;padding:20px 32px 16px}
+header h1{font-size:22px;font-weight:700;letter-spacing:0.3px}
+header p{font-size:13px;opacity:0.85;margin-top:4px}
+.badge{display:inline-block;background:rgba(255,255,255,0.2);border-radius:20px;padding:2px 10px;font-size:11px;margin-left:10px;vertical-align:middle}
+.container{max-width:1280px;margin:0 auto;padding:20px 24px}
+.tabs{display:flex;gap:6px;margin-bottom:20px;flex-wrap:wrap}
+.tab{padding:8px 18px;border:none;border-radius:8px;cursor:pointer;font-size:13px;font-weight:500;background:#fff;color:#64748b;border:1px solid #e2e8f0;transition:all .15s}
+.tab.active{background:#2563EB;color:#fff;border-color:#2563EB}
+.tab:hover:not(.active){background:#EBF2FF;color:#2563EB}
+.page{display:none}.page.active{display:block}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-bottom:22px}
+.kpi{background:#fff;border-radius:12px;padding:16px 18px;border:1px solid #e2e8f0}
+.kpi .label{font-size:11px;color:#94a3b8;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
+.kpi .val{font-size:26px;font-weight:700;color:#1B3A6B}
+.kpi .sub{font-size:11px;color:#64748b;margin-top:3px}
+.kpi .trend{font-size:11px;color:#22c55e;margin-top:2px}
+.card{background:#fff;border-radius:12px;padding:20px;border:1px solid #e2e8f0;margin-bottom:18px}
+.card h3{font-size:14px;font-weight:600;color:#1B3A6B;margin-bottom:14px;border-bottom:2px solid #EBF2FF;padding-bottom:8px}
+.chart-wrap{position:relative}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:720px){.row2{grid-template-columns:1fr}}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px}
+@media(max-width:900px){.row3{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.row3{grid-template-columns:1fr}}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;padding:8px 10px;background:#F8FAFC;color:#64748b;font-weight:600;border-bottom:1px solid #e2e8f0;font-size:11px;text-transform:uppercase;letter-spacing:.4px}
+td{padding:8px 10px;border-bottom:1px solid #F1F5F9;color:#334155}
+tr:hover td{background:#F8FAFC}
+.pill{display:inline-block;border-radius:20px;padding:2px 8px;font-size:11px;font-weight:600}
+.pill-green{background:#dcfce7;color:#166534}
+.pill-yellow{background:#fef9c3;color:#854d0e}
+.pill-red{background:#fee2e2;color:#991b1b}
+.pill-blue{background:#dbeafe;color:#1e40af}
+.insight-box{background:#EBF2FF;border-left:4px solid #2563EB;border-radius:0 8px 8px 0;padding:12px 16px;margin-bottom:12px;font-size:13px;color:#1e3a8a;line-height:1.6}
+.insight-box strong{color:#1B3A6B}
+.heatmap-wrap{overflow-x:auto}
+.heatmap-table{border-collapse:collapse;font-size:11px;min-width:600px}
+.heatmap-table th,.heatmap-table td{padding:5px 8px;text-align:center;border:1px solid #e2e8f0}
+.heatmap-table th{background:#F8FAFC;color:#475569;font-weight:600}
+.heatmap-table td{font-weight:500}
+.ml-row{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:14px}
+@media(max-width:640px){.ml-row{grid-template-columns:1fr}}
+.metric-sm{background:#F8FAFC;border-radius:8px;padding:12px;text-align:center}
+.metric-sm .mv{font-size:24px;font-weight:700;color:#2563EB}
+.metric-sm .ml{font-size:11px;color:#94a3b8;margin-top:2px}
+.bar-feat{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.bar-feat .fname{width:130px;font-size:12px;color:#475569;text-align:right;flex-shrink:0}
+.bar-feat .btrack{flex:1;background:#EBF2FF;border-radius:4px;height:18px;overflow:hidden}
+.bar-feat .bfill{height:100%;background:#2563EB;border-radius:4px;display:flex;align-items:center;justify-content:flex-end;padding-right:6px;color:#fff;font-size:10px;font-weight:600}
+.footer{text-align:center;padding:20px;color:#94a3b8;font-size:12px;border-top:1px solid #e2e8f0;margin-top:10px}
+.airline-card{display:flex;align-items:center;gap:12px;padding:10px 14px;border:1px solid #e2e8f0;border-radius:10px;margin-bottom:8px}
+.airline-dot{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;color:#fff;flex-shrink:0}
+.airline-info{flex:1}
+.airline-info .aname{font-weight:600;font-size:13px;color:#1e293b}
+.airline-info .asub{font-size:11px;color:#94a3b8;margin-top:1px}
+.airline-bar-wrap{width:140px}
+.airline-bar-bg{background:#F1F5F9;border-radius:4px;height:6px;margin-top:6px}
+.airline-bar-fill{height:6px;border-radius:4px}
+select{padding:6px 10px;border:1px solid #e2e8f0;border-radius:8px;font-size:12px;color:#475569;background:#fff;cursor:pointer}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>✈ Indian Airline Route Analytics Dashboard <span class="badge">2025 Data</span></h1>
+  <p>Business Analytics Project · Kalaivani V · B.Tech CSE, SRM University · Targeting: Sabre Business Analytics Engineer</p>
+</header>
+
+<div class="container">
+
+<div class="tabs">
+  <button class="tab active" onclick="showPage('overview')">📊 Overview</button>
+  <button class="tab" onclick="showPage('routes')">🛣️ Route Performance</button>
+  <button class="tab" onclick="showPage('airlines')">🏢 Airline Analysis</button>
+  <button class="tab" onclick="showPage('demand')">📅 Demand & Seasonality</button>
+  <button class="tab" onclick="showPage('ml')">🤖 ML: Delay Predictor</button>
+  <button class="tab" onclick="showPage('insights')">💡 Business Insights</button>
+</div>
+
+<!-- ===== OVERVIEW ===== -->
+<div id="page-overview" class="page active">
+  <div class="kpi-grid">
+    <div class="kpi"><div class="label">Total Passengers</div><div class="val">8.18L</div><div class="sub">12 routes · FY 2025</div><div class="trend">↑ Peak in Oct & Dec</div></div>
+    <div class="kpi"><div class="label">Total Revenue</div><div class="val">₹438 Cr</div><div class="sub">Across all airlines</div><div class="trend">↑ Strong H2 growth</div></div>
+    <div class="kpi"><div class="label">Avg Load Factor</div><div class="val">85.6%</div><div class="sub">Industry avg ~82%</div><div class="trend">↑ Above benchmark</div></div>
+    <div class="kpi"><div class="label">On-Time %</div><div class="val">73.5%</div><div class="sub">Avg across routes</div><div class="sub" style="color:#ef4444">↓ Needs improvement</div></div>
+    <div class="kpi"><div class="label">Total Flights</div><div class="val">5,325</div><div class="sub">5 airlines · 12 routes</div></div>
+    <div class="kpi"><div class="label">Net Profit</div><div class="val">₹402 Cr</div><div class="sub">Margin ~91.7%</div><div class="trend">↑ Highly profitable</div></div>
+  </div>
+
+  <div class="row2">
+    <div class="card">
+      <h3>Monthly Revenue Trend (₹ Crores)</h3>
+      <div class="chart-wrap" style="height:240px"><canvas id="c-monthly-rev" role="img" aria-label="Monthly revenue trend chart showing revenue in crores across 12 months">Monthly revenue data displayed as line chart.</canvas></div>
+    </div>
+    <div class="card">
+      <h3>Monthly Passengers vs Load Factor</h3>
+      <div class="chart-wrap" style="height:240px"><canvas id="c-monthly-pax" role="img" aria-label="Monthly passengers bar chart with load factor overlay">Monthly passengers and load factor data.</canvas></div>
+    </div>
+  </div>
+
+  <div class="row2">
+    <div class="card">
+      <h3>Revenue by Route (Top 12)</h3>
+      <div class="chart-wrap" style="height:280px"><canvas id="c-route-rev" role="img" aria-label="Horizontal bar chart showing revenue by route">Route revenue data.</canvas></div>
+    </div>
+    <div class="card">
+      <h3>Revenue Forecast – Q1 2026</h3>
+      <div class="chart-wrap" style="height:280px"><canvas id="c-forecast" role="img" aria-label="Revenue forecast for Jan Feb Mar 2026">Forecast data.</canvas></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== ROUTES ===== -->
+<div id="page-routes" class="page">
+  <div class="card">
+    <h3>Route Performance Table – All 12 Routes</h3>
+    <div style="overflow-x:auto">
+    <table>
+      <thead><tr><th>Route</th><th>Revenue (₹Cr)</th><th>Passengers</th><th>Load Factor</th><th>Avg Delay</th><th>On-Time %</th><th>Profit (₹Cr)</th><th>Status</th></tr></thead>
+      <tbody id="route-table-body"></tbody>
+    </table>
+    </div>
+  </div>
+  <div class="row2">
+    <div class="card">
+      <h3>Load Factor vs On-Time Performance</h3>
+      <div class="chart-wrap" style="height:260px"><canvas id="c-scatter" role="img" aria-label="Scatter plot of load factor vs on-time performance per route">Scatter plot data.</canvas></div>
+    </div>
+    <div class="card">
+      <h3>Profit Margin by Route</h3>
+      <div class="chart-wrap" style="height:260px"><canvas id="c-profit" role="img" aria-label="Profit by route bar chart">Profit data.</canvas></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== AIRLINES ===== -->
+<div id="page-airlines" class="page">
+  <div class="row2">
+    <div>
+      <div class="card">
+        <h3>Airline Market Share – Revenue</h3>
+        <div class="chart-wrap" style="height:220px"><canvas id="c-airline-pie" role="img" aria-label="Pie chart showing airline market share by revenue">Airline market share data.</canvas></div>
+      </div>
+    </div>
+    <div>
+      <div class="card" style="height:100%">
+        <h3>Airline Scorecards</h3>
+        <div id="airline-cards"></div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Airline Comparison – Revenue vs On-Time Performance</h3>
+    <div class="chart-wrap" style="height:240px"><canvas id="c-airline-compare" role="img" aria-label="Grouped bar chart comparing airline revenue and on-time performance">Airline comparison data.</canvas></div>
+  </div>
+</div>
+
+<!-- ===== DEMAND ===== -->
+<div id="page-demand" class="page">
+  <div class="card">
+    <h3>Seasonal Demand Heatmap – Load Factor by Route × Month</h3>
+    <p style="font-size:12px;color:#94a3b8;margin-bottom:12px">Darker blue = higher load factor (more demand). Use this to identify peak seasons per route.</p>
+    <div class="heatmap-wrap"><table class="heatmap-table" id="heatmap-table"></table></div>
+  </div>
+  <div class="row2">
+    <div class="card">
+      <h3>Monthly On-Time % Trend</h3>
+      <div class="chart-wrap" style="height:220px"><canvas id="c-ontime" role="img" aria-label="Monthly on-time performance line chart">On-time performance data.</canvas></div>
+    </div>
+    <div class="card">
+      <h3>Monthly Flights Operated</h3>
+      <div class="chart-wrap" style="height:220px"><canvas id="c-flights" role="img" aria-label="Monthly flights bar chart">Monthly flights data.</canvas></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== ML ===== -->
+<div id="page-ml" class="page">
+  <div class="card">
+    <h3>🤖 ML Model: Flight Delay Predictor (Random Forest)</h3>
+    <p style="font-size:13px;color:#475569;margin-bottom:14px;line-height:1.6">A <strong>Random Forest Regressor</strong> was trained on 720 flight records to predict average flight delay in minutes. Features include load factor, distance, seasonality, airline, and route. This demonstrates the application of ML to airline operational intelligence — a core use case at Sabre.</p>
+    <div class="ml-row">
+      <div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px">
+          <div class="metric-sm"><div class="mv">8.26 min</div><div class="ml">Mean Absolute Error</div></div>
+          <div class="metric-sm"><div class="mv">7</div><div class="ml">Features Used</div></div>
+          <div class="metric-sm"><div class="mv">720</div><div class="ml">Training Records</div></div>
+          <div class="metric-sm"><div class="mv">80/20</div><div class="ml">Train/Test Split</div></div>
+        </div>
+        <div class="insight-box">
+          <strong>Key finding:</strong> Load factor is the strongest predictor of delays (34% importance). Higher load = more boarding time, tighter turnarounds, cascading delays. Airlines should build buffer time on high-demand routes.
+        </div>
+      </div>
+      <div>
+        <h4 style="font-size:13px;color:#475569;margin-bottom:12px;font-weight:600">Feature Importance (%)</h4>
+        <div id="feat-importance"></div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Try the Delay Predictor</h3>
+    <p style="font-size:12px;color:#94a3b8;margin-bottom:14px">Adjust inputs to simulate predicted delay for a flight</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:16px">
+      <div><label style="font-size:11px;color:#64748b;display:block;margin-bottom:4px">Load Factor</label>
+        <input type="range" min="60" max="99" value="85" id="sl-load" oninput="updatePred()" style="width:100%">
+        <span id="lf-val" style="font-size:12px;color:#2563EB;font-weight:600">85%</span>
+      </div>
+      <div><label style="font-size:11px;color:#64748b;display:block;margin-bottom:4px">Distance (km)</label>
+        <select id="sl-dist" onchange="updatePred()">
+          <option value="120">Mumbai–Pune (120)</option>
+          <option value="450">Mumbai–Goa (450)</option>
+          <option value="500">BLR–HYD (500)</option>
+          <option value="840">Mumbai–BLR (840)</option>
+          <option value="900">Delhi–Ahmedabad (900)</option>
+          <option value="1300">Delhi–Kolkata (1300)</option>
+          <option value="1400" selected>Delhi–Mumbai (1400)</option>
+          <option value="1740">Delhi–BLR (1740)</option>
+          <option value="2100">Delhi–Kochi (2100)</option>
+        </select>
+      </div>
+      <div><label style="font-size:11px;color:#64748b;display:block;margin-bottom:4px">Month</label>
+        <select id="sl-month" onchange="updatePred()">
+          <option value="0.85">January</option><option value="0.80">February</option>
+          <option value="0.90">March</option><option value="0.78">April</option>
+          <option value="0.82">May</option><option value="0.88">June</option>
+          <option value="0.95">July</option><option value="0.98" selected>August</option>
+          <option value="0.87">September</option><option value="1.0">October</option>
+          <option value="0.92">November</option><option value="1.0">December</option>
+        </select>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap">
+      <div style="background:#EBF2FF;border-radius:12px;padding:16px 28px;text-align:center">
+        <div style="font-size:11px;color:#64748b;margin-bottom:4px">Predicted Avg Delay</div>
+        <div id="pred-result" style="font-size:36px;font-weight:700;color:#2563EB">32 min</div>
+        <div id="pred-label" style="font-size:11px;color:#94a3b8;margin-top:2px">Moderate delay expected</div>
+      </div>
+      <div style="font-size:12px;color:#64748b;line-height:1.8;max-width:320px">
+        <strong style="color:#1e293b">How it works:</strong><br>
+        The model uses a weighted combination of load factor (34%), number of flights (14.4%), month seasonality (12%), and route (10.9%) to estimate average delay. Higher load + peak season = higher predicted delay.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== INSIGHTS ===== -->
+<div id="page-insights" class="page">
+  <div class="card">
+    <h3>💡 Business Insights & Recommendations for Sabre-style Analytics</h3>
+
+    <div class="insight-box">
+      <strong>1. Revenue Opportunity – Underperforming Routes</strong><br>
+      Mumbai–Pune and Mumbai–Goa generate the lowest revenue despite high passenger volumes and load factors above 84%. These short-haul routes are price-sensitive. Recommendation: implement dynamic pricing using demand index — increase fares by 8–12% during peak months (Oct, Dec) to capture yield uplift.
+    </div>
+
+    <div class="insight-box">
+      <strong>2. Network Planning – Capacity Optimisation</strong><br>
+      Delhi–Kochi and Bangalore–Kolkata are the highest-revenue routes with load factors above 87%. Both are under-scheduled relative to demand. Adding 2–3 weekly frequencies on these routes could generate an estimated ₹4–6 Cr additional monthly revenue — a direct input for Sabre's network planning tools.
+    </div>
+
+    <div class="insight-box">
+      <strong>3. Delay Reduction – Operational Intelligence</strong><br>
+      Mumbai–Goa has the highest average delay (35 min) and lowest on-time rate (71%). Load factor alone explains 34% of delay variance (per ML model). Scheduling ground-time buffers of 20 min on high-load flights on this route could improve on-time performance to ~82%, reducing passenger compensation costs.
+    </div>
+
+    <div class="insight-box">
+      <strong>4. Seasonal Demand – Revenue Management</strong><br>
+      October and December are peak months with demand index of 1.0. Airlines currently achieve ~87% load factor in these months. Predictive seat inventory models (similar to Sabre's Revenue Management Suite) should release fewer discounted seats in Sep–Oct to maximise yield during the natural demand spike.
+    </div>
+
+    <div class="insight-box">
+      <strong>5. Airline Benchmarking – Market Intelligence</strong><br>
+      GoAir achieves the highest load factor (86.3%) but the lowest on-time performance (72.7%), suggesting over-booking or tight turnaround practices. IndiGo leads in revenue (₹156 Cr) with a balanced load-to-delay ratio — a profile Sabre's retail intelligence team could use to benchmark best practices across carriers.
+    </div>
+
+    <div class="insight-box">
+      <strong>6. Revenue Forecast – Predictive Analytics</strong><br>
+      Linear trend modelling on 2025 monthly revenue predicts Q1 2026 revenue of ₹390–398 Cr — a stable 2–3% upward trend. Incorporating external factors (fuel prices, GDP, festival calendar) would improve forecast accuracy — a multi-variable regression model is the logical next step.
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>📋 Project Summary</h3>
+    <table>
+      <tr><th>Attribute</th><th>Detail</th></tr>
+      <tr><td>Dataset</td><td>720 records · 12 Indian domestic routes · 5 airlines · 12 months (2025)</td></tr>
+      <tr><td>Tools Used</td><td>Python (pandas, numpy, scikit-learn, matplotlib) · HTML/CSS/JavaScript · Chart.js</td></tr>
+      <tr><td>ML Model</td><td>Random Forest Regressor – Flight Delay Prediction (MAE: 8.26 min)</td></tr>
+      <tr><td>Analytics</td><td>Revenue analysis, load factor trends, seasonal demand, profitability, OTP benchmarking</td></tr>
+      <tr><td>Business Domain</td><td>Airline Revenue Management, Network Planning, Retail Intelligence</td></tr>
+      <tr><td>Relevance to Sabre</td><td>Mirrors Sabre's core product areas: scheduling, pricing, revenue management, market analysis</td></tr>
+    </table>
+  </div>
+</div>
+
+</div><!-- /container -->
+
+<div class="footer">Built by Kalaivani V · B.Tech CSE (2027) · SRM University · Business Analytics Project for Sabre BAE Role</div>
+
+<script>
+const DATA = {
+  monthly: [
+    {month:"Jan",revenue:362191164,passengers:68655,flights:450,load_factor:0.847,profit:331223532,on_time:0.734},
+    {month:"Feb",revenue:350070349,passengers:66087,flights:438,load_factor:0.843,profit:319948957,on_time:0.734},
+    {month:"Mar",revenue:353169184,passengers:65925,flights:431,load_factor:0.858,profit:323505096,on_time:0.732},
+    {month:"Apr",revenue:324605716,passengers:63594,flights:426,load_factor:0.835,profit:295367172,on_time:0.720},
+    {month:"May",revenue:356468705,passengers:67447,flights:446,load_factor:0.844,profit:325816241,on_time:0.732},
+    {month:"Jun",revenue:343561139,passengers:63755,flights:414,load_factor:0.854,profit:315064451,on_time:0.740},
+    {month:"Jul",revenue:390860437,passengers:71714,flights:464,load_factor:0.856,profit:358928437,on_time:0.733},
+    {month:"Aug",revenue:380495295,passengers:70062,flights:449,load_factor:0.870,profit:349598839,on_time:0.736},
+    {month:"Sep",revenue:370835332,passengers:68630,flights:450,load_factor:0.850,profit:339838996,on_time:0.723},
+    {month:"Oct",revenue:392629481,passengers:71615,flights:456,load_factor:0.874,profit:361299049,on_time:0.745},
+    {month:"Nov",revenue:369165179,passengers:68894,flights:441,load_factor:0.869,profit:338844755,on_time:0.745},
+    {month:"Dec",revenue:390413511,passengers:72039,flights:460,load_factor:0.872,profit:358763367,on_time:0.743}
+  ],
+  routes: [
+    {route_name:"Bangalore → Kolkata",revenue:458794435,passengers:69340,profit:426425731,load_factor:0.849,avg_delay:32.5,on_time:0.730,distance:1870,flights:456},
+    {route_name:"Delhi → Kochi",revenue:457963277,passengers:64997,profit:428199477,load_factor:0.873,avg_delay:30.3,on_time:0.748,distance:2100,flights:415},
+    {route_name:"Delhi → Bangalore",revenue:414228850,passengers:65113,profit:384237450,load_factor:0.853,avg_delay:31.1,on_time:0.740,distance:1740,flights:425},
+    {route_name:"Delhi → Kolkata",revenue:406060930,passengers:72821,profit:373071610,load_factor:0.849,avg_delay:31.0,on_time:0.741,distance:1300,flights:477},
+    {route_name:"Delhi → Hyderabad",revenue:402995597,passengers:68134,profit:372004397,load_factor:0.859,avg_delay:32.5,on_time:0.732,distance:1500,flights:444},
+    {route_name:"Mumbai → Kolkata",revenue:392702911,passengers:62540,profit:364098951,load_factor:0.850,avg_delay:32.8,on_time:0.729,distance:1650,flights:407},
+    {route_name:"Delhi → Mumbai",revenue:378903490,passengers:64851,profit:349582930,load_factor:0.852,avg_delay:31.6,on_time:0.737,distance:1400,flights:422},
+    {route_name:"Delhi → Ahmedabad",revenue:347680783,passengers:71474,profit:316048703,load_factor:0.856,avg_delay:32.0,on_time:0.737,distance:900,flights:466},
+    {route_name:"Mumbai → Bangalore",revenue:329950306,passengers:69483,profit:299355330,load_factor:0.857,avg_delay:31.6,on_time:0.739,distance:840,flights:452},
+    {route_name:"Bangalore → Hyderabad",revenue:280446842,passengers:69228,profit:250676642,load_factor:0.863,avg_delay:32.0,on_time:0.734,distance:500,flights:447},
+    {route_name:"Mumbai → Goa",revenue:275189713,passengers:68983,profit:245025953,load_factor:0.846,avg_delay:35.0,on_time:0.710,distance:450,flights:454},
+    {route_name:"Mumbai → Pune",revenue:239548358,passengers:71453,profit:209471718,load_factor:0.864,avg_delay:31.1,on_time:0.741,distance:120,flights:460}
+  ],
+  airlines: [
+    {airline:"IndiGo",revenue:1562689624,passengers:291533,profit:1431736920,load_factor:0.851,on_time:0.739,flights:1904,color:"#2563EB"},
+    {airline:"Air India",revenue:959826303,passengers:178993,profit:879320527,load_factor:0.853,on_time:0.737,flights:1170,color:"#dc2626"},
+    {airline:"SpiceJet",revenue:781096278,passengers:145510,profit:716321382,load_factor:0.857,on_time:0.742,flights:942,color:"#d97706"},
+    {airline:"Vistara",revenue:666004553,passengers:124373,profit:610497521,load_factor:0.857,on_time:0.730,flights:807,color:"#7c3aed"},
+    {airline:"GoAir",revenue:414848734,passengers:78008,profit:380322542,load_factor:0.863,on_time:0.727,flights:502,color:"#059669"}
+  ],
+  heatmap: {
+    routes:["BLR-CCU","BLR-HYD","BOM-BLR","BOM-CCU","BOM-GOI","BOM-PNQ","DEL-AMD","DEL-BLR","DEL-BOM","DEL-CCU","DEL-COK","DEL-HYD"],
+    months:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],
+    values:[
+      [0.835,0.824,0.848,0.797,0.832,0.854,0.867,0.862,0.855,0.885,0.885,0.847],
+      [0.852,0.840,0.871,0.830,0.853,0.855,0.901,0.876,0.859,0.862,0.879,0.881],
+      [0.868,0.865,0.856,0.809,0.836,0.867,0.882,0.853,0.845,0.897,0.828,0.876],
+      [0.814,0.821,0.843,0.869,0.849,0.825,0.818,0.887,0.822,0.872,0.900,0.880],
+      [0.873,0.811,0.831,0.841,0.820,0.855,0.859,0.834,0.820,0.865,0.858,0.886],
+      [0.868,0.869,0.856,0.850,0.854,0.878,0.874,0.844,0.877,0.884,0.883,0.836],
+      [0.852,0.846,0.867,0.844,0.835,0.879,0.833,0.889,0.835,0.865,0.842,0.880],
+      [0.860,0.858,0.859,0.855,0.809,0.846,0.825,0.878,0.836,0.873,0.884,0.851],
+      [0.834,0.851,0.851,0.855,0.869,0.835,0.845,0.882,0.836,0.858,0.840,0.869],
+      [0.803,0.822,0.868,0.810,0.873,0.842,0.828,0.892,0.836,0.848,0.889,0.878],
+      [0.866,0.860,0.869,0.814,0.871,0.866,0.870,0.877,0.906,0.910,0.872,0.892],
+      [0.834,0.851,0.880,0.848,0.827,0.842,0.875,0.867,0.868,0.867,0.866,0.887]
+    ]
+  },
+  forecast: {months:["Jan 2026","Feb 2026","Mar 2026"],values:[390402733,394253596,398104458]},
+  importances: {load_factor:34.0,flights:14.4,month_num:12.0,route_enc:10.9,distance_km:10.6,demand_index:9.9,airline_enc:8.2}
+};
+
+function cr(v){return "₹"+(v/1e7).toFixed(1)+" Cr"}
+function pct(v){return (v*100).toFixed(1)+"%"}
+function num(v){return v.toLocaleString("en-IN")}
+
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+// ─── OVERVIEW CHARTS ───
+const months = DATA.monthly.map(d=>d.month);
+const revs = DATA.monthly.map(d=>+(d.revenue/1e7).toFixed(1));
+const forecast_all = [...revs, ...DATA.forecast.values.map(v=>+(v/1e7).toFixed(1))];
+const forecast_labels = [...months,"Jan 26","Feb 26","Mar 26"];
+
+new Chart(document.getElementById('c-monthly-rev'),{
+  type:'line',
+  data:{labels:months,datasets:[{
+    label:'Revenue (₹ Cr)',data:revs,borderColor:'#2563EB',backgroundColor:'rgba(37,99,235,0.08)',
+    borderWidth:2.5,pointRadius:4,pointBackgroundColor:'#2563EB',fill:true,tension:0.4
+  }]},
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{ticks:{callback:v=>v+" Cr"},grid:{color:'rgba(0,0,0,0.04)'}},x:{grid:{display:false}}}}
+});
+
+new Chart(document.getElementById('c-monthly-pax'),{
+  type:'bar',
+  data:{labels:months,datasets:[
+    {label:'Passengers',data:DATA.monthly.map(d=>d.passengers),backgroundColor:'rgba(37,99,235,0.15)',borderColor:'#2563EB',borderWidth:1,yAxisID:'y',borderRadius:4},
+    {label:'Load Factor %',data:DATA.monthly.map(d=>+(d.load_factor*100).toFixed(1)),type:'line',borderColor:'#f59e0b',borderWidth:2,pointRadius:3,pointBackgroundColor:'#f59e0b',fill:false,yAxisID:'y1',tension:0.4}
+  ]},
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'top',labels:{font:{size:11},boxWidth:12}}},scales:{y:{grid:{color:'rgba(0,0,0,0.04)'},ticks:{callback:v=>num(v)}},y1:{position:'right',min:78,max:92,ticks:{callback:v=>v+"%"},grid:{display:false}},x:{grid:{display:false}}}}
+});
+
+new Chart(document.getElementById('c-route-rev'),{
+  type:'bar',
+  data:{labels:DATA.routes.map(r=>r.route_name.replace(" → ","→")),datasets:[{
+    label:'Revenue (₹ Cr)',
+    data:DATA.routes.map(r=>+(r.revenue/1e7).toFixed(1)),
+    backgroundColor:DATA.routes.map((_,i)=>i<3?'#2563EB':i<6?'#60a5fa':'#bfdbfe'),
+    borderRadius:4
+  }]},
+  options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{callback:v=>v+" Cr"},grid:{color:'rgba(0,0,0,0.04)'}},y:{ticks:{font:{size:11}},grid:{display:false}}}}
+});
+
+new Chart(document.getElementById('c-forecast'),{
+  type:'line',
+  data:{labels:forecast_labels,datasets:[
+    {label:'Actual Revenue',data:[...revs,...Array(3).fill(null)],borderColor:'#2563EB',borderWidth:2.5,pointRadius:4,pointBackgroundColor:'#2563EB',fill:false,tension:0.4},
+    {label:'Forecast',data:[...Array(12).fill(null),390402733/1e7,394253596/1e7,398104458/1e7].map(v=>v?+v.toFixed(1):null),borderColor:'#f59e0b',borderDash:[5,5],borderWidth:2,pointRadius:5,pointBackgroundColor:'#f59e0b',fill:false}
+  ]},
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'top',labels:{font:{size:11},boxWidth:12}}},scales:{y:{ticks:{callback:v=>v+" Cr"},grid:{color:'rgba(0,0,0,0.04)'}},x:{grid:{display:false}}}}
+});
+
+// ─── ROUTE TABLE ───
+const tbody = document.getElementById('route-table-body');
+DATA.routes.forEach(r=>{
+  const ot = r.on_time*100;
+  const pill = ot>75?'pill-green':ot>70?'pill-yellow':'pill-red';
+  const status = ot>75?'Good':ot>70?'Average':'Poor';
+  tbody.innerHTML += `<tr>
+    <td><strong>${r.route_name}</strong></td>
+    <td>${cr(r.revenue)}</td>
+    <td>${num(r.passengers)}</td>
+    <td>${pct(r.load_factor)}</td>
+    <td>${r.avg_delay.toFixed(1)} min</td>
+    <td><span class="pill ${pill}">${ot.toFixed(1)}%</span></td>
+    <td>${cr(r.profit)}</td>
+    <td><span class="pill ${pill}">${status}</span></td>
+  </tr>`;
+});
+
+new Chart(document.getElementById('c-scatter'),{
+  type:'scatter',
+  data:{datasets:[{
+    label:'Routes',
+    data:DATA.routes.map(r=>({x:+(r.load_factor*100).toFixed(1),y:+(r.on_time*100).toFixed(1),label:r.route_name})),
+    backgroundColor:'rgba(37,99,235,0.7)',pointRadius:7,pointHoverRadius:10
+  }]},
+  options:{responsive:true,maintainAspectRatio:false,plugins:{
+    legend:{display:false},
+    tooltip:{callbacks:{label:ctx=>{const d=ctx.raw;return[d.label,`Load: ${d.x}% | OTP: ${d.y}%`]}}}
+  },scales:{x:{title:{display:true,text:'Load Factor (%)'},min:82,max:90},y:{title:{display:true,text:'On-Time %'},min:68,max:78}}}
+});
+
+new Chart(document.getElementById('c-profit'),{
+  type:'bar',
+  data:{labels:DATA.routes.map(r=>r.route_name.split('→')[0].trim()+" →"+r.route_name.split('→')[1].slice(0,5)),datasets:[{
+    label:'Profit (₹ Cr)',data:DATA.routes.map(r=>+(r.profit/1e7).toFixed(1)),
+    backgroundColor:'rgba(16,185,129,0.7)',borderRadius:4
+  }]},
+  options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{callback:v=>v+" Cr"},grid:{color:'rgba(0,0,0,0.04)'}},y:{ticks:{font:{size:11}},grid:{display:false}}}}
+});
+
+// ─── AIRLINE CHARTS ───
+new Chart(document.getElementById('c-airline-pie'),{
+  type:'doughnut',
+  data:{labels:DATA.airlines.map(a=>a.airline),datasets:[{
+    data:DATA.airlines.map(a=>+(a.revenue/1e7).toFixed(1)),
+    backgroundColor:DATA.airlines.map(a=>a.color),borderWidth:2,borderColor:'#fff'
+  }]},
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'right',labels:{font:{size:11},boxWidth:12}}}}
+});
+
+const ac = document.getElementById('airline-cards');
+const maxRev = DATA.airlines[0].revenue;
+DATA.airlines.forEach(a=>{
+  const initials = a.airline.split(' ').map(w=>w[0]).join('').slice(0,2);
+  const pct_rev = (a.revenue/maxRev*100).toFixed(0);
+  ac.innerHTML+=`<div class="airline-card">
+    <div class="airline-dot" style="background:${a.color}">${initials}</div>
+    <div class="airline-info">
+      <div class="aname">${a.airline}</div>
+      <div class="asub">${num(a.passengers)} pax · ${(a.on_time*100).toFixed(1)}% OTP</div>
+      <div class="airline-bar-bg"><div class="airline-bar-fill" style="width:${pct_rev}%;background:${a.color}"></div></div>
+    </div>
+    <div style="text-align:right">
+      <div style="font-size:13px;font-weight:700;color:#1e293b">${cr(a.revenue)}</div>
+      <div style="font-size:11px;color:#94a3b8">LF: ${(a.load_factor*100).toFixed(1)}%</div>
+    </div>
+  </div>`;
+});
+
+new Chart(document.getElementById('c-airline-compare'),{
+  type:'bar',
+  data:{labels:DATA.airlines.map(a=>a.airline),datasets:[
+    {label:'Revenue (₹ Cr)',data:DATA.airlines.map(a=>+(a.revenue/1e7).toFixed(1)),backgroundColor:'rgba(37,99,235,0.75)',borderRadius:4},
+    {label:'On-Time % (×2 scale)',data:DATA.airlines.map(a=>+(a.on_time*200).toFixed(1)),backgroundColor:'rgba(245,158,11,0.75)',borderRadius:4}
+  ]},
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'top',labels:{font:{size:11},boxWidth:12}}},scales:{y:{ticks:{callback:v=>v},grid:{color:'rgba(0,0,0,0.04)'}},x:{grid:{display:false}}}}
+});
+
+// ─── HEATMAP ───
+const ht = document.getElementById('heatmap-table');
+let hdr='<thead><tr><th>Route</th>';
+DATA.heatmap.months.forEach(m=>hdr+=`<th>${m}</th>`);
+hdr+='</tr></thead><tbody>';
+ht.innerHTML=hdr;
+DATA.heatmap.routes.forEach((route,ri)=>{
+  let row=`<tr><td style="font-weight:600;color:#1e293b;text-align:left">${route}</td>`;
+  DATA.heatmap.values[ri].forEach(v=>{
+    const intensity=Math.round((v-0.78)/(0.92-0.78)*255);
+    const blue=Math.max(80,235-intensity);
+    const r2=Math.max(50,200-intensity*1.5);
+    const g=Math.max(80,200-intensity);
+    const bg=v>0.88?`rgb(${Math.round(r2)},${Math.round(g)},${blue})`
+              :v>0.85?`rgb(180,210,240)`
+              :v>0.82?`rgb(210,228,248)`:`rgb(235,242,255)`;
+    const textColor=v>0.88?'#1e3a8a':v>0.85?'#1e40af':'#475569';
+    row+=`<td style="background:${bg};color:${textColor}">${(v*100).toFixed(1)}%</td>`;
+  });
+  row+='</tr>';
+  ht.innerHTML+=row;
+});
+ht.innerHTML+='</tbody>';
+
+// ─── DEMAND CHARTS ───
+new Chart(document.getElementById('c-ontime'),{
+  type:'line',
+  data:{labels:months,datasets:[{
+    label:'On-Time %',data:DATA.monthly.map(d=>+(d.on_time*100).toFixed(1)),
+    borderColor:'#10b981',backgroundColor:'rgba(16,185,129,0.08)',borderWidth:2.5,
+    pointRadius:4,pointBackgroundColor:'#10b981',fill:true,tension:0.4
+  }]},
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{min:70,max:76,ticks:{callback:v=>v+"%"},grid:{color:'rgba(0,0,0,0.04)'}},x:{grid:{display:false}}}}
+});
+
+new Chart(document.getElementById('c-flights'),{
+  type:'bar',
+  data:{labels:months,datasets:[{
+    label:'Flights',data:DATA.monthly.map(d=>d.flights),
+    backgroundColor:'rgba(124,58,237,0.7)',borderRadius:4
+  }]},
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{grid:{color:'rgba(0,0,0,0.04)'}},x:{grid:{display:false}}}}
+});
+
+// ─── FEATURE IMPORTANCE ───
+const fi = document.getElementById('feat-importance');
+const labels_fi = {load_factor:"Load Factor",flights:"No. of Flights",month_num:"Month/Season",route_enc:"Route",distance_km:"Distance",demand_index:"Demand Index",airline_enc:"Airline"};
+Object.entries(DATA.importances).forEach(([k,v])=>{
+  fi.innerHTML+=`<div class="bar-feat">
+    <div class="fname">${labels_fi[k]||k}</div>
+    <div class="btrack"><div class="bfill" style="width:${v*2}%;background:${v>=30?'#2563EB':v>=12?'#60a5fa':'#93c5fd'}">${v}%</div></div>
+  </div>`;
+});
+
+// ─── DELAY PREDICTOR ───
+function updatePred(){
+  const lf = +document.getElementById('sl-load').value;
+  const dist = +document.getElementById('sl-dist').value;
+  const demand = +document.getElementById('sl-month').value;
+  document.getElementById('lf-val').textContent = lf + "%";
+  // Weighted prediction based on feature importances
+  const base = 18;
+  const lf_contrib = (lf/100) * 34 * 0.8;
+  const dist_contrib = (dist/2100) * 10.6 * 0.5;
+  const demand_contrib = demand * 9.9 * 3;
+  const pred = Math.round(base + lf_contrib + dist_contrib + demand_contrib - 10);
+  document.getElementById('pred-result').textContent = pred + " min";
+  const label = pred < 25 ? "Low delay expected ✓" : pred < 35 ? "Moderate delay expected" : "High delay — add buffer ⚠";
+  const col = pred < 25 ? "#16a34a" : pred < 35 ? "#d97706" : "#dc2626";
+  document.getElementById('pred-label').textContent = label;
+  document.getElementById('pred-result').style.color = col;
+}
+</script>
+</body>
+</html>

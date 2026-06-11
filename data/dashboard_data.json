@@ -1,0 +1,563 @@
+{
+  "summary": {
+    "total_passengers": 818417,
+    "total_revenue": 4384465492,
+    "total_profit": 4018198892,
+    "avg_load_factor": 85.6,
+    "avg_on_time": 73.5,
+    "total_flights": 5325,
+    "routes_count": 12,
+    "airlines_count": 5
+  },
+  "monthly": [
+    {
+      "month": "Jan",
+      "month_num": 1,
+      "revenue": 362191164.0,
+      "passengers": 68655,
+      "flights": 450,
+      "load_factor": 0.8465833333333334,
+      "profit": 331223532.0,
+      "on_time": 0.7341666666666666
+    },
+    {
+      "month": "Feb",
+      "month_num": 2,
+      "revenue": 350070349.0,
+      "passengers": 66087,
+      "flights": 438,
+      "load_factor": 0.8431333333333334,
+      "profit": 319948957.0,
+      "on_time": 0.7336666666666667
+    },
+    {
+      "month": "Mar",
+      "month_num": 3,
+      "revenue": 353169184.0,
+      "passengers": 65925,
+      "flights": 431,
+      "load_factor": 0.8583833333333334,
+      "profit": 323505096.0,
+      "on_time": 0.7315
+    },
+    {
+      "month": "Apr",
+      "month_num": 4,
+      "revenue": 324605716.0,
+      "passengers": 63594,
+      "flights": 426,
+      "load_factor": 0.8352,
+      "profit": 295367172.0,
+      "on_time": 0.7195
+    },
+    {
+      "month": "May",
+      "month_num": 5,
+      "revenue": 356468705.0,
+      "passengers": 67447,
+      "flights": 446,
+      "load_factor": 0.84405,
+      "profit": 325816241.0,
+      "on_time": 0.7323333333333333
+    },
+    {
+      "month": "Jun",
+      "month_num": 6,
+      "revenue": 343561139.0,
+      "passengers": 63755,
+      "flights": 414,
+      "load_factor": 0.8536666666666667,
+      "profit": 315064451.0,
+      "on_time": 0.74
+    },
+    {
+      "month": "Jul",
+      "month_num": 7,
+      "revenue": 390860437.0,
+      "passengers": 71714,
+      "flights": 464,
+      "load_factor": 0.8564,
+      "profit": 358928437.0,
+      "on_time": 0.733
+    },
+    {
+      "month": "Aug",
+      "month_num": 8,
+      "revenue": 380495295.0,
+      "passengers": 70062,
+      "flights": 449,
+      "load_factor": 0.8700333333333333,
+      "profit": 349598839.0,
+      "on_time": 0.7364999999999999
+    },
+    {
+      "month": "Sep",
+      "month_num": 9,
+      "revenue": 370835332.0,
+      "passengers": 68630,
+      "flights": 450,
+      "load_factor": 0.84955,
+      "profit": 339838996.0,
+      "on_time": 0.7231666666666666
+    },
+    {
+      "month": "Oct",
+      "month_num": 10,
+      "revenue": 392629481.0,
+      "passengers": 71615,
+      "flights": 456,
+      "load_factor": 0.8738499999999999,
+      "profit": 361299049.0,
+      "on_time": 0.7451666666666666
+    },
+    {
+      "month": "Nov",
+      "month_num": 11,
+      "revenue": 369165179.0,
+      "passengers": 68894,
+      "flights": 441,
+      "load_factor": 0.86885,
+      "profit": 338844755.0,
+      "on_time": 0.7453333333333333
+    },
+    {
+      "month": "Dec",
+      "month_num": 12,
+      "revenue": 390413511.0,
+      "passengers": 72039,
+      "flights": 460,
+      "load_factor": 0.8719833333333333,
+      "profit": 358763367.0,
+      "on_time": 0.7431666666666668
+    }
+  ],
+  "routes": [
+    {
+      "route_name": "Bangalore \u2192 Kolkata",
+      "revenue": 458794435.0,
+      "passengers": 69340,
+      "profit": 426425731.0,
+      "load_factor": 0.8491833333333333,
+      "avg_delay": 32.48,
+      "on_time": 0.7298333333333333,
+      "distance": 1870,
+      "flights": 456
+    },
+    {
+      "route_name": "Delhi \u2192 Kochi",
+      "revenue": 457963277.0,
+      "passengers": 64997,
+      "profit": 428199477.0,
+      "load_factor": 0.8726166666666667,
+      "avg_delay": 30.271666666666665,
+      "on_time": 0.7476666666666667,
+      "distance": 2100,
+      "flights": 415
+    },
+    {
+      "route_name": "Delhi \u2192 Bangalore",
+      "revenue": 414228850.0,
+      "passengers": 65113,
+      "profit": 384237450.0,
+      "load_factor": 0.8527666666666666,
+      "avg_delay": 31.10666666666667,
+      "on_time": 0.7403333333333334,
+      "distance": 1740,
+      "flights": 425
+    },
+    {
+      "route_name": "Delhi \u2192 Kolkata",
+      "revenue": 406060930.0,
+      "passengers": 72821,
+      "profit": 373071610.0,
+      "load_factor": 0.8491166666666667,
+      "avg_delay": 31.045,
+      "on_time": 0.7411666666666666,
+      "distance": 1300,
+      "flights": 477
+    },
+    {
+      "route_name": "Delhi \u2192 Hyderabad",
+      "revenue": 402995597.0,
+      "passengers": 68134,
+      "profit": 372004397.0,
+      "load_factor": 0.8591666666666666,
+      "avg_delay": 32.47,
+      "on_time": 0.7316666666666667,
+      "distance": 1500,
+      "flights": 444
+    },
+    {
+      "route_name": "Mumbai \u2192 Kolkata",
+      "revenue": 392702911.0,
+      "passengers": 62540,
+      "profit": 364098951.0,
+      "load_factor": 0.85005,
+      "avg_delay": 32.75333333333334,
+      "on_time": 0.7285,
+      "distance": 1650,
+      "flights": 407
+    },
+    {
+      "route_name": "Delhi \u2192 Mumbai",
+      "revenue": 378903490.0,
+      "passengers": 64851,
+      "profit": 349582930.0,
+      "load_factor": 0.8521833333333333,
+      "avg_delay": 31.59,
+      "on_time": 0.7373333333333334,
+      "distance": 1400,
+      "flights": 422
+    },
+    {
+      "route_name": "Delhi \u2192 Ahmedabad",
+      "revenue": 347680783.0,
+      "passengers": 71474,
+      "profit": 316048703.0,
+      "load_factor": 0.8557833333333333,
+      "avg_delay": 32.04,
+      "on_time": 0.737,
+      "distance": 900,
+      "flights": 466
+    },
+    {
+      "route_name": "Mumbai \u2192 Bangalore",
+      "revenue": 329950306.0,
+      "passengers": 69483,
+      "profit": 299355330.0,
+      "load_factor": 0.8568333333333332,
+      "avg_delay": 31.648333333333333,
+      "on_time": 0.7394999999999999,
+      "distance": 840,
+      "flights": 452
+    },
+    {
+      "route_name": "Bangalore \u2192 Hyderabad",
+      "revenue": 280446842.0,
+      "passengers": 69228,
+      "profit": 250676642.0,
+      "load_factor": 0.8633166666666666,
+      "avg_delay": 32.00666666666667,
+      "on_time": 0.7336666666666666,
+      "distance": 500,
+      "flights": 447
+    },
+    {
+      "route_name": "Mumbai \u2192 Goa",
+      "revenue": 275189713.0,
+      "passengers": 68983,
+      "profit": 245025953.0,
+      "load_factor": 0.8461833333333334,
+      "avg_delay": 34.968333333333334,
+      "on_time": 0.7100000000000001,
+      "distance": 450,
+      "flights": 454
+    },
+    {
+      "route_name": "Mumbai \u2192 Pune",
+      "revenue": 239548358.0,
+      "passengers": 71453,
+      "profit": 209471718.0,
+      "load_factor": 0.8644833333333334,
+      "avg_delay": 31.073333333333334,
+      "on_time": 0.7408333333333333,
+      "distance": 120,
+      "flights": 460
+    }
+  ],
+  "airlines": [
+    {
+      "airline": "IndiGo",
+      "revenue": 1562689624.0,
+      "passengers": 291533,
+      "profit": 1431736920.0,
+      "load_factor": 0.8507083333333333,
+      "on_time": 0.7385416666666667,
+      "flights": 1904
+    },
+    {
+      "airline": "Air India",
+      "revenue": 959826303.0,
+      "passengers": 178993,
+      "profit": 879320527.0,
+      "load_factor": 0.8527222222222223,
+      "on_time": 0.7372916666666667,
+      "flights": 1170
+    },
+    {
+      "airline": "SpiceJet",
+      "revenue": 781096278.0,
+      "passengers": 145510,
+      "profit": 716321382.0,
+      "load_factor": 0.8567291666666667,
+      "on_time": 0.741875,
+      "flights": 942
+    },
+    {
+      "airline": "Vistara",
+      "revenue": 666004553.0,
+      "passengers": 124373,
+      "profit": 610497521.0,
+      "load_factor": 0.8570902777777778,
+      "on_time": 0.7297222222222222,
+      "flights": 807
+    },
+    {
+      "airline": "GoAir",
+      "revenue": 414848734.0,
+      "passengers": 78008,
+      "profit": 380322542.0,
+      "load_factor": 0.8626180555555556,
+      "on_time": 0.7265277777777778,
+      "flights": 502
+    }
+  ],
+  "ml": {
+    "r2": -0.036,
+    "mae": 8.26,
+    "importances": {
+      "distance_km": 10.6,
+      "load_factor": 34.0,
+      "demand_index": 9.9,
+      "airline_enc": 8.2,
+      "route_enc": 11.1,
+      "month_num": 12.0,
+      "flights": 14.4
+    },
+    "features": [
+      "distance_km",
+      "load_factor",
+      "demand_index",
+      "airline_enc",
+      "route_enc",
+      "month_num",
+      "flights"
+    ]
+  },
+  "forecast": {
+    "months": [
+      "Jan 2026",
+      "Feb 2026",
+      "Mar 2026"
+    ],
+    "values": [
+      390402733,
+      394253596,
+      398104458
+    ]
+  },
+  "heatmap": {
+    "routes": [
+      "BLR-CCU",
+      "BLR-HYD",
+      "BOM-BLR",
+      "BOM-CCU",
+      "BOM-GOI",
+      "BOM-PNQ",
+      "DEL-AMD",
+      "DEL-BLR",
+      "DEL-BOM",
+      "DEL-CCU",
+      "DEL-COK",
+      "DEL-HYD"
+    ],
+    "months": [
+      "Jan",
+      "Feb",
+      "Mar",
+      "Apr",
+      "May",
+      "Jun",
+      "Jul",
+      "Aug",
+      "Sep",
+      "Oct",
+      "Nov",
+      "Dec"
+    ],
+    "values": [
+      [
+        0.835,
+        0.824,
+        0.848,
+        0.797,
+        0.832,
+        0.854,
+        0.867,
+        0.862,
+        0.855,
+        0.885,
+        0.885,
+        0.847
+      ],
+      [
+        0.852,
+        0.84,
+        0.871,
+        0.83,
+        0.853,
+        0.855,
+        0.901,
+        0.876,
+        0.859,
+        0.862,
+        0.879,
+        0.881
+      ],
+      [
+        0.868,
+        0.865,
+        0.856,
+        0.809,
+        0.836,
+        0.867,
+        0.882,
+        0.853,
+        0.845,
+        0.897,
+        0.828,
+        0.876
+      ],
+      [
+        0.814,
+        0.821,
+        0.843,
+        0.869,
+        0.849,
+        0.825,
+        0.818,
+        0.887,
+        0.822,
+        0.872,
+        0.9,
+        0.88
+      ],
+      [
+        0.873,
+        0.811,
+        0.831,
+        0.841,
+        0.82,
+        0.855,
+        0.859,
+        0.834,
+        0.82,
+        0.865,
+        0.858,
+        0.886
+      ],
+      [
+        0.868,
+        0.869,
+        0.856,
+        0.85,
+        0.854,
+        0.878,
+        0.874,
+        0.844,
+        0.877,
+        0.884,
+        0.883,
+        0.836
+      ],
+      [
+        0.852,
+        0.846,
+        0.867,
+        0.844,
+        0.835,
+        0.879,
+        0.833,
+        0.889,
+        0.835,
+        0.865,
+        0.842,
+        0.88
+      ],
+      [
+        0.86,
+        0.858,
+        0.859,
+        0.855,
+        0.809,
+        0.846,
+        0.825,
+        0.878,
+        0.836,
+        0.873,
+        0.884,
+        0.851
+      ],
+      [
+        0.834,
+        0.851,
+        0.851,
+        0.855,
+        0.869,
+        0.835,
+        0.845,
+        0.882,
+        0.836,
+        0.858,
+        0.84,
+        0.869
+      ],
+      [
+        0.803,
+        0.822,
+        0.868,
+        0.81,
+        0.873,
+        0.842,
+        0.828,
+        0.892,
+        0.836,
+        0.848,
+        0.889,
+        0.878
+      ],
+      [
+        0.866,
+        0.86,
+        0.869,
+        0.814,
+        0.871,
+        0.866,
+        0.87,
+        0.877,
+        0.906,
+        0.91,
+        0.872,
+        0.892
+      ],
+      [
+        0.834,
+        0.851,
+        0.88,
+        0.848,
+        0.827,
+        0.842,
+        0.875,
+        0.867,
+        0.868,
+        0.867,
+        0.866,
+        0.887
+      ]
+    ]
+  },
+  "months_list": [
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr",
+    "May",
+    "Jun",
+    "Jul",
+    "Aug",
+    "Sep",
+    "Oct",
+    "Nov",
+    "Dec"
+  ]
+}
